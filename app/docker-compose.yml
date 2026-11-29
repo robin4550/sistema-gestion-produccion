@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      JEFE_PASSWORD: ${JEFE_PASSWORD}
+      INVENTARIO_PASSWORD: ${INVENTARIO_PASSWORD}
+      OPERARIO_PASSWORD: ${OPERARIO_PASSWORD}
+  frontend:
+    build: ./frontend
+    ports: ["80:80"]
+    depends_on: [backend]
